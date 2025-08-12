@@ -1,0 +1,14 @@
+<ActionBar title="Tasks"></ActionBar>
+
+<StackLayout class="page p-16">
+  <Label *ngIf="platformNote" [text]="platformNote" class="mb-8"></Label>
+
+  <ListView [items]="tasks" (itemTap)="open(tasks[$event.index])">
+    <ng-template let-item="item">
+      <GridLayout columns="auto, *" rows="auto" class="task-item">
+        <Image src="res://ic_tasks" width="24" height="24" col="0"></Image>
+        <Label [text]="item.title" col="1" class="task-title"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

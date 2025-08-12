@@ -1,0 +1,22 @@
+[INSTRUCCIONES] En tu componente del Drawer (carpeta: src/app/modulo1), agrega un item de navegación a /tasks.
+
+TS (ejemplo):
+navigationItems = [
+  { title: 'Home', route: '/home' },
+  { title: 'Browse', route: '/browse' },
+  { title: 'Search', route: '/search' },
+  { title: 'Tasks', route: '/tasks' }, // ← nuevo
+];
+
+onNavItemTap(route: string) {
+  this.routerExtensions.navigate([route], { clearHistory: true });
+  // Cierra el drawer si usas RadSideDrawer
+}
+
+HTML (ejemplo):
+<StackLayout>
+  <Label *ngFor="let item of navigationItems"
+         [text]="item.title"
+         (tap)="onNavItemTap(item.route)">
+  </Label>
+</StackLayout>
